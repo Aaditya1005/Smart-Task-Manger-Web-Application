@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <h1><i class="fas fa-check-circle"></i> Smart Task Manager</h1>
+        <p id="date-display"></p>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+    </header>
+
+    <!-- PROGRESS -->
+    <div class="progress-box">
+      <div class="progress-info">
+        <span>Progress</span>
+        <span id="progress-text">0 / 0 tasks completed</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- ADD TASK FORM -->
+    <div class="form-box">
+      <h3>Add New Task</h3>
+      <input type="text" id="task-input" placeholder="What needs to be done?" />
+      <div class="form-row">
+        <select id="task-category">
+          <option value="General">📋 General</option>
+          <option value="Work">💼 Work</option>
+          <option value="Personal">👤 Personal</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Health">💪 Health</option>
+          <option value="Study">📚 Study</option>
+        </select>
+        <select id="task-priority">
+          <option value="Low">🟢 Low Priority</option>
+          <option value="Medium">🟡 Medium Priority</option>
+          <option value="High">🔴 High Priority</option>
+        </select>
+      </div>
+      <button onclick="addTask()">
+        <i class="fas fa-plus"></i> Add Task
+      </button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+      <button class="filter-btn" onclick="setFilter('completed', this)">Completed</button>
+      <button class="filter-btn" onclick="setFilter('Work', this)">💼 Work</button>
+      <button class="filter-btn" onclick="setFilter('Study', this)">📚 Study</button>
+      <button class="filter-btn" onclick="setFilter('Health', this)">💪 Health</button>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="task-list" id="task-list"></div>
+
+    <!-- FOOTER ACTIONS -->
+    <div class="footer-actions">
+      <span id="remaining-count"></span>
+      <button class="clear-btn" onclick="clearCompleted()">
+        <i class="fas fa-trash"></i> Clear Completed
+      </button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
